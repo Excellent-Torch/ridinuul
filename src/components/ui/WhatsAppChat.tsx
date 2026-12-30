@@ -197,21 +197,21 @@ export default function WhatsAppChat({ product }: Props) {
 
   return (
     <>
-      <div className="fixed right-4 bottom-4 z-50 md:right-8 md:bottom-8">
+      <div className="fixed right-[max(1rem,env(safe-area-inset-right,1rem))] bottom-[calc(5rem+env(safe-area-inset-bottom,0px))] z-40 md:right-8 md:bottom-8">
         <button
           aria-label="Open WhatsApp chat"
           onClick={openChat}
-          className="flex items-center gap-2 px-2 py-2 rounded-full bg-gradient-to-br from-green-600 to-green-500 hover:from-green-700 hover:to-green-600 text-white shadow-2xl dark:shadow-[0_25px_50px_rgba(255,255,255,0.04)] ring-1 ring-black/10 dark:ring-white/10"
+          className="flex items-center gap-2 p-2 rounded-full bg-gradient-to-br from-green-600 to-green-500 hover:from-green-700 hover:to-green-600 text-white shadow-2xl dark:shadow-[0_25px_50px_rgba(255,255,255,0.04)] ring-1 ring-black/10 dark:ring-white/10 active:scale-95 transition-transform"
         >
-          <img src="/whatsapp.png" alt="WhatsApp" className="h-8 w-8 md:h-10 md:w-10 drop-shadow-lg dark:drop-shadow-[0_10px_8px_rgba(255,255,255,0.06)]" />
-          <span className="hidden sm:inline">Order/Inquiry on WhatsApp</span>
+          <img src="/whatsapp-96.png" alt="WhatsApp" loading="lazy" className="h-8 w-8 md:h-10 md:w-10 drop-shadow-lg dark:drop-shadow-[0_10px_8px_rgba(255,255,255,0.06)]" />
+          <span className="hidden sm:inline pr-2">Order/Inquiry on WhatsApp</span>
         </button>
       </div>
 
       <Dialog open={open} onOpenChange={(v) => { if (!v) closeChat(); }}>
-        <DialogContent className="!left-0 !top-0 !translate-x-0 !translate-y-0 sm:!left-[50%] sm:!top-[50%] sm:!translate-x-[-50%] sm:!translate-y-[-50%] w-full h-[100dvh] max-h-[100dvh] !max-w-full sm:max-w-lg sm:h-auto sm:max-h-[90vh] mx-auto sm:rounded-lg shadow-2xl dark:shadow-[0_25px_50px_rgba(255,255,255,0.04)] border border-muted/10 bg-card overflow-hidden flex flex-col !p-4 sm:!p-6">
+        <DialogContent className="!left-0 !top-0 !translate-x-0 !translate-y-0 sm:!left-[50%] sm:!top-[50%] sm:!translate-x-[-50%] sm:!translate-y-[-50%] w-full h-[100dvh] max-h-[100dvh] !max-w-full sm:max-w-lg sm:h-auto sm:max-h-[90vh] mx-auto sm:rounded-lg shadow-2xl dark:shadow-[0_25px_50px_rgba(255,255,255,0.04)] border border-muted/10 bg-card overflow-hidden flex flex-col !p-4 !pt-[max(1rem,calc(env(safe-area-inset-top,0px)+0.5rem))] sm:!p-6">
           <DialogHeader className="shrink-0">
-            <DialogTitle>WhatsApp Order</DialogTitle>
+            <DialogTitle className="pr-10">WhatsApp Order</DialogTitle>
           </DialogHeader>
 
           <div className="flex-1 overflow-y-auto space-y-4 mt-4 px-1">
@@ -246,27 +246,27 @@ export default function WhatsAppChat({ product }: Props) {
                         <Button
                           variant="outline"
                           size="icon"
-                          className="h-6 w-6"
+                          className="h-9 w-9 sm:h-7 sm:w-7"
                           onClick={() => changeItemQuantity(item.id, -1)}
                         >
-                          <Minus className="h-3 w-3" />
+                          <Minus className="h-3.5 w-3.5" />
                         </Button>
                         <span className="w-6 text-center text-sm">{item.quantity}</span>
                         <Button
                           variant="outline"
                           size="icon"
-                          className="h-6 w-6"
+                          className="h-9 w-9 sm:h-7 sm:w-7"
                           onClick={() => changeItemQuantity(item.id, 1)}
                         >
-                          <Plus className="h-3 w-3" />
+                          <Plus className="h-3.5 w-3.5" />
                         </Button>
                         <Button
                           variant="ghost"
                           size="icon"
-                          className="h-6 w-6 text-destructive"
+                          className="h-9 w-9 sm:h-7 sm:w-7 text-destructive"
                           onClick={() => removeCartItemAt(item.id)}
                         >
-                          <Trash2 className="h-3 w-3" />
+                          <Trash2 className="h-3.5 w-3.5" />
                         </Button>
                       </div>
                     </li>
@@ -280,34 +280,32 @@ export default function WhatsAppChat({ product }: Props) {
             {/* Add Custom Item */}
             <div className="space-y-2">
               <Label>Add custom item (Optional)</Label>
-              <div className="grid grid-cols-12 gap-2 items-end">
-                <div className="col-span-6">
+              <div className="grid grid-cols-2 gap-2 items-end">
+                <div className="col-span-2">
                   <Input
                     placeholder="Item name"
                     value={newItemName}
                     onChange={(e) => setNewItemName(e.target.value)}
-                    className="text-sm"
                   />
                 </div>
-                <div className="col-span-3">
+                <div>
                   <Input
                     type="number"
+                    inputMode="numeric"
                     min={1}
                     placeholder="Qty"
                     value={String(newItemQty)}
                     onChange={(e) => setNewItemQty(Math.max(1, parseInt(e.target.value || '1')))}
-                    className="text-sm"
                   />
                 </div>
-                <div className="col-span-3">
+                <div>
                   <Input
                     placeholder="Price"
                     value={newItemPrice}
                     onChange={(e) => setNewItemPrice(e.target.value)}
-                    className="text-sm"
                   />
                 </div>
-                <div className="col-span-12">
+                <div className="col-span-2">
                   <Button
                     className="w-full text-sm"
                     size="sm"
@@ -328,7 +326,7 @@ export default function WhatsAppChat({ product }: Props) {
                 id="message"
                 value={message}
                 onChange={(e) => setMessage(e.target.value)}
-                className="w-full min-h-[100px] rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background placeholder:text-muted-foreground dark:placeholder:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
+                className="w-full min-h-[110px] rounded-md border border-input bg-background px-3 py-2 text-base ring-offset-background placeholder:text-muted-foreground dark:placeholder:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 sm:text-sm"
                 placeholder="Your message will be auto-generated from your name and items..."
               />
               <p className="text-xs text-muted-foreground dark:text-white">You can edit the message before sending to WhatsApp.</p>

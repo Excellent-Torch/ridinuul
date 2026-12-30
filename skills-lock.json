@@ -1,0 +1,47 @@
+{
+  "skills": {
+    "cloudflare": {
+      "commit": "632f781b4a1f889050af7dbf70e83375135ba1ad",
+      "computedHash": "1e54d54781758d966774f5f81df52a614fe2bd4fd6e8880aa5e5c493fc9b22e2",
+      "skillPath": "skills/cloudflare/SKILL.md",
+      "source": "cloudflare/skills",
+      "sourceType": "github"
+    },
+    "modern-web-guidance": {
+      "commit": "f86bda736bdb4cf7391e097b74adb0c2c8b700d0",
+      "computedHash": "cea4e1fd92b904de76fde0c8509b57ee371872d132aedcf67ba343579371d5f9",
+      "skillPath": "skills/modern-web-guidance/SKILL.md",
+      "source": "GoogleChrome/modern-web-guidance",
+      "sourceType": "github"
+    },
+    "sanity-best-practices": {
+      "commit": "535d0f7f665131857b25ade4747bb648e00355b3",
+      "computedHash": "24a5530335e1f0ac3da122288d8d327fc4c5c19f4e99d6e3376c366944ed9b46",
+      "skillPath": "skills/sanity-best-practices/SKILL.md",
+      "source": "sanity-io/agent-toolkit",
+      "sourceType": "github"
+    },
+    "vercel-react-best-practices": {
+      "commit": "18e8440f8e9eebe072fe1617bf19af957e942a97",
+      "computedHash": "5b2570ca07db182833ba721f0f2c4482370a91a2d4b494050c3388fb8efe6a05",
+      "skillPath": "skills/react-best-practices/SKILL.md",
+      "source": "vercel-labs/agent-skills",
+      "sourceType": "github"
+    },
+    "web-design-guidelines": {
+      "commit": "18e8440f8e9eebe072fe1617bf19af957e942a97",
+      "computedHash": "5994e4cfd86144903d2ba750f862b9e36af15e3297aac983679e347b99f6cb71",
+      "skillPath": "skills/web-design-guidelines/SKILL.md",
+      "source": "vercel-labs/agent-skills",
+      "sourceType": "github"
+    },
+    "wrangler": {
+      "commit": "632f781b4a1f889050af7dbf70e83375135ba1ad",
+      "computedHash": "ad075f3a170f59c24e43a5334d9d29810b73782e213434fc6b1f7924954a8b60",
+      "skillPath": "skills/wrangler/SKILL.md",
+      "source": "cloudflare/skills",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}

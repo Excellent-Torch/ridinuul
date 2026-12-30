@@ -2,7 +2,17 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#000000" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="Ridi Nuul" />
+    <meta name="format-detection" content="telephone=no" />
+
+    <link rel="preconnect" href="https://cdn.sanity.io" crossorigin />
+    <link rel="preconnect" href="https://rinuy25g.api.sanity.io" crossorigin />
+    <link rel="dns-prefetch" href="https://cdn.sanity.io" />
     
     <!-- Primary Meta Tags -->
     <title>Ridi Nuul - Handcrafted Clothing from Sri Lanka</title>
@@ -14,10 +24,27 @@
     <meta name="language" content="English" />
     
     <!-- Favicon & Icons -->
-    <link rel="icon" type="image/png" href="/logo.png" />
-    <link rel="apple-touch-icon" href="/logo.png" />
-    <link rel="shortcut icon" href="/logo.png" />
+    <link rel="icon" type="image/png" sizes="64x64" href="/favicon-64.png" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/icons/apple-touch-icon.png" />
+    <link rel="shortcut icon" href="/favicon-64.png" />
     <link rel="manifest" href="/manifest.json" />
+
+    <!-- Apply saved theme before first paint (prevents white flash in standalone PWA) -->
+    <script>
+      (function () {
+        try {
+          var stored = localStorage.getItem('ridinuul-theme');
+          var isDark = stored
+            ? stored === 'dark'
+            : window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+          if (isDark) document.documentElement.classList.add('dark');
+          document.documentElement.style.colorScheme = isDark ? 'dark' : 'light';
+          var meta = document.querySelector('meta[name="theme-color"]');
+          if (meta) meta.setAttribute('content', isDark ? '#000000' : '#ffffff');
+        } catch (e) {}
+      })();
+    </script>
     
     <!-- Open Graph / Facebook -->
     <meta property="og:type" content="website" />
@@ -38,9 +65,8 @@
     <meta name="twitter:image" content="https://ridinuul.com/logo.png" />
     
     <!-- Additional SEO -->
-    <meta name="theme-color" content="#000000" />
     <meta name="msapplication-TileColor" content="#000000" />
-    <meta name="msapplication-TileImage" content="/logo.png" />
+    <meta name="msapplication-TileImage" content="/icons/icon-192.png" />
     <link rel="canonical" href="https://ridinuul.com/" />
     
     <!-- Structured Data (JSON-LD) -->

@@ -1,0 +1,10 @@
+[
+     {
+       "relation": ["delegate_permission/common.handle_all_urls"],
+       "target": {
+         "namespace": "android_app",
+         "package_name": "com.ridinuul.app",
+         "sha256_cert_fingerprints": ["32:24:AD:F1:3B:47:88:85:92:E5:13:4E:9F:17:BE:4B:58:D5:AA:DE:60:52:EA:DF:99:3E:B1:71:AC:FA:CA:5B"]
+       }
+     }
+]

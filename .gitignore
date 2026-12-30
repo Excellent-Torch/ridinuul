@@ -28,6 +28,15 @@ turbo
 .env.*
 .dev.vars
 
+# Android signing secrets / build output
+android/android.keystore
+android/keystore-password.txt
+android/.gradle
+android/build
+android/app/build
+android/local.properties
+android/app-release-*
+
 # Cloudflare
 .wrangler
 functions/.wrangler

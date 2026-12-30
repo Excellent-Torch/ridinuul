@@ -4,42 +4,52 @@ import { Button } from '@/components/ui/button'
 
 const THEME_KEY = 'ridinuul-theme'
 
+const getInitialDark = () => {
+  if (typeof window === 'undefined') return false
+  try {
+    const stored = localStorage.getItem(THEME_KEY)
+    if (stored) return stored === 'dark'
+  } catch {
+    // ignore storage errors
+  }
+  return window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)').matches : false
+}
+
 export default function ThemeToggle() {
-  const [isDark, setIsDark] = useState(false)
+  const [isDark, setIsDark] = useState(getInitialDark)
 
-  // initialize from localStorage or system preference
-  useEffect(() => {
-    try {
-      const stored = localStorage.getItem(THEME_KEY)
-      if (stored) {
-        setIsDark(stored === 'dark')
-        return
-      }
-    } catch (e) {
-      // ignore
-    }
-    if (typeof window !== 'undefined' && window.matchMedia) {
-      setIsDark(window.matchMedia('(prefers-color-scheme: dark)').matches)
-    }
-  }, [])
-
-  // apply to document root and persist
+  // apply to document root and keep the PWA status bar colour in sync
   useEffect(() => {
     const root = document.documentElement
-    if (isDark) {
-      root.classList.add('dark')
-      try { localStorage.setItem(THEME_KEY, 'dark') } catch {}
-    } else {
-      root.classList.remove('dark')
-      try { localStorage.setItem(THEME_KEY, 'light') } catch {}
-    }
+    root.classList.toggle('dark', isDark)
+    root.style.colorScheme = isDark ? 'dark' : 'light'
+    const meta = document.querySelector('meta[name="theme-color"]')
+    if (meta) meta.setAttribute('content', isDark ? '#000000' : '#ffffff')
   }, [isDark])
 
-  // respond to system changes
+  const toggleTheme = () => {
+    setIsDark((prev) => {
+      const next = !prev
+      try {
+        localStorage.setItem(THEME_KEY, next ? 'dark' : 'light')
+      } catch {
+        // ignore storage errors
+      }
+      return next
+    })
+  }
+
+  // respond to system changes only when the user has not chosen a theme
   useEffect(() => {
     if (typeof window === 'undefined' || !window.matchMedia) return
     const mq = window.matchMedia('(prefers-color-scheme: dark)')
-    const handler = (e: MediaQueryListEvent) => setIsDark(e.matches)
+    const handler = (e: MediaQueryListEvent) => {
+      try {
+        if (!localStorage.getItem(THEME_KEY)) setIsDark(e.matches)
+      } catch {
+        setIsDark(e.matches)
+      }
+    }
     if (mq.addEventListener) mq.addEventListener('change', handler)
     else mq.addListener(handler)
     return () => {
@@ -52,7 +62,7 @@ export default function ThemeToggle() {
     <Button
       variant="ghost"
       size="icon"
-      onClick={() => setIsDark((v) => !v)}
+      onClick={toggleTheme}
       aria-label={isDark ? 'Switch to light' : 'Switch to dark'}
       title={isDark ? 'Switch to light' : 'Switch to dark'}
     >
