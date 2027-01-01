@@ -1,12 +1,12 @@
 import { useRef, useState, type ComponentType, type FormEvent } from 'react';
-import { Check, Home, LayoutGrid, Search, ShoppingCart } from 'lucide-react';
+import { Check, LayoutGrid, Search, ShoppingCart } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Sheet, SheetContent, SheetHeader, SheetTitle } from '@/components/ui/sheet';
 import { cn } from '@/lib/utils';
 
 type SheetName = 'categories' | 'search' | null;
-type NavTab = 'home' | 'categories' | 'search' | 'cart';
+type NavTab = 'categories' | 'search' | 'cart';
 
 interface MobileBottomNavProps {
   categories: readonly string[];
@@ -25,7 +25,6 @@ interface NavButtonProps {
   active: boolean;
   onClick: () => void;
   ariaLabel?: string;
-  current?: boolean;
   expanded?: boolean;
   badge?: number;
   bounce?: boolean;
@@ -37,7 +36,6 @@ function NavButton({
   active,
   onClick,
   ariaLabel,
-  current,
   expanded,
   badge,
   bounce,
@@ -47,7 +45,6 @@ function NavButton({
       type="button"
       onClick={onClick}
       aria-label={ariaLabel ?? label}
-      aria-current={current ? 'page' : undefined}
       aria-expanded={expanded}
       className={cn(
         'group flex min-w-0 flex-col items-center justify-center gap-0.5 py-1.5 text-[11px] font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring',
@@ -89,11 +86,7 @@ export default function MobileBottomNav({
   const [query, setQuery] = useState('');
   const searchInputRef = useRef<HTMLInputElement>(null);
 
-  const activeTab: NavTab = openSheet ?? (isCartOpen ? 'cart' : 'home');
-
-  const scrollToTop = () => {
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  };
+  const activeTab: NavTab | null = openSheet ?? (isCartOpen ? 'cart' : null);
 
   const handleSelectCategory = (category: string) => {
     setOpenSheet(null);
@@ -110,16 +103,9 @@ export default function MobileBottomNav({
     <>
       <nav
         aria-label="Mobile navigation"
-        className="fixed inset-x-0 bottom-0 z-40 border-t bg-card/95 pb-[env(safe-area-inset-bottom,0px)] shadow-[0_-4px_16px_rgba(0,0,0,0.06)] backdrop-blur-md dark:shadow-[0_-4px_16px_rgba(0,0,0,0.35)] md:hidden"
+        className="fixed inset-x-4 bottom-[calc(1rem+env(safe-area-inset-bottom,0px))] z-40 mx-auto max-w-md rounded-2xl border bg-card/95 shadow-[0_8px_30px_rgba(0,0,0,0.12)] backdrop-blur-md dark:shadow-[0_8px_30px_rgba(0,0,0,0.45)] md:hidden"
       >
-        <div className="mx-auto grid h-16 max-w-md grid-cols-4 px-1">
-          <NavButton
-            label="Home"
-            icon={Home}
-            active={activeTab === 'home'}
-            current={activeTab === 'home'}
-            onClick={scrollToTop}
-          />
+        <div className="grid h-16 grid-cols-3 px-2">
           <NavButton
             label="Categories"
             icon={LayoutGrid}

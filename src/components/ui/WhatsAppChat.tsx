@@ -197,7 +197,7 @@ export default function WhatsAppChat({ product }: Props) {
 
   return (
     <>
-      <div className="fixed right-[max(1rem,env(safe-area-inset-right,1rem))] bottom-[calc(5rem+env(safe-area-inset-bottom,0px))] z-40 md:right-8 md:bottom-8">
+      <div className="fixed right-[max(1rem,env(safe-area-inset-right,1rem))] bottom-[calc(6rem+env(safe-area-inset-bottom,0px))] z-40 md:right-8 md:bottom-8">
         <button
           aria-label="Open WhatsApp chat"
           onClick={openChat}

@@ -1267,6 +1267,11 @@ function ProductCard({ product, onOpenModal }: { product: Product; onOpenModal: 
     borderColor: product.customTagBgColor || undefined,
   };
 
+  const handleOpenModal = (event: React.MouseEvent) => {
+    event.stopPropagation();
+    onOpenModal(product);
+  };
+
   return (
     <MagicCard
       className="overflow-hidden group cursor-pointer active:scale-[0.99] transition-transform"
@@ -1313,21 +1318,44 @@ function ProductCard({ product, onOpenModal }: { product: Product; onOpenModal: 
         </div>
         <h3 className="font-semibold text-sm sm:text-base line-clamp-1 leading-snug">{product.name}</h3>
         <p className="hidden sm:block text-sm text-muted-foreground dark:text-white line-clamp-2 mt-1">{product.description}</p>
-        <div className="flex items-center justify-between gap-1.5 mt-2.5 sm:mt-4">
-          <div className="flex items-center gap-1.5 min-w-0 flex-wrap">
-            {productHasDiscount && (
-              <span className="text-xs sm:text-sm text-muted-foreground dark:text-white line-through">{formatPrice(product.price)}</span>
-            )}
-            <span className="text-sm sm:text-xl font-bold whitespace-nowrap leading-tight">{formatPrice(productPrice)}</span>
+        <div className="mt-2.5 sm:mt-4">
+          <div className="flex items-center justify-between gap-1.5">
+            <div className="flex items-center gap-1.5 min-w-0 flex-wrap">
+              {productHasDiscount && (
+                <span className="text-xs sm:text-sm text-muted-foreground dark:text-white line-through">{formatPrice(product.price)}</span>
+              )}
+              <span className="text-sm sm:text-xl font-bold whitespace-nowrap leading-tight">{formatPrice(productPrice)}</span>
+            </div>
+            <Button
+              size="sm"
+              disabled={product.inStock === false}
+              className="hidden sm:inline-flex px-3 shrink-0"
+              onClick={handleOpenModal}
+            >
+              View
+            </Button>
           </div>
-          <Button
-            size="sm"
-            disabled={product.inStock === false}
-            className="px-2.5 sm:px-3 shrink-0"
-            onClick={(e) => { e.stopPropagation(); onOpenModal(product); }}
-          >
-            View
-          </Button>
+          <div className="mt-2 flex items-stretch justify-center gap-1.5 sm:hidden">
+            <Button
+              size="sm"
+              variant="outline"
+              disabled={product.inStock === false}
+              className="h-8 shrink-0 px-2.5 text-xs"
+              onClick={handleOpenModal}
+            >
+              View
+            </Button>
+            <Button
+              size="sm"
+              disabled={product.inStock === false}
+              className="h-8 w-8 shrink-0 px-0"
+              onClick={handleOpenModal}
+              aria-label="Add to Cart"
+              title="Add to Cart"
+            >
+              <ShoppingCart className="h-4 w-4" />
+            </Button>
+          </div>
         </div>
       </CardContent>
     </MagicCard>
