@@ -170,6 +170,103 @@
   }
 }
 
+/* ============================================================
+   Happy New Year 2027 — rolling festive artifacts
+   ============================================================ */
+.ny-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 45;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.ny-artifact {
+  position: absolute;
+  left: 0;
+  display: grid;
+  place-items: center;
+  line-height: 0;
+  user-select: none;
+  will-change: transform;
+}
+
+/* ---- Drift / roll across the viewport ---- */
+.ny-live .ny-drift {
+  animation-name: ny-drift-ltr;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  animation-duration: var(--ny-dur, 22s);
+  animation-delay: var(--ny-delay, 0s);
+}
+.ny-live .ny-drift--rev {
+  animation-name: ny-drift-rtl;
+}
+@keyframes ny-drift-ltr {
+  from { transform: translate3d(-16vw, 0, 0); }
+  to   { transform: translate3d(116vw, 0, 0); }
+}
+@keyframes ny-drift-rtl {
+  from { transform: translate3d(116vw, 0, 0); }
+  to   { transform: translate3d(-16vw, 0, 0); }
+}
+
+/* ---- Gentle in-place floating ---- */
+.ny-live .ny-float {
+  animation: ny-float-y var(--ny-dur, 7s) ease-in-out var(--ny-delay, 0s) infinite;
+}
+@keyframes ny-float-y {
+  0%, 100% { transform: translate3d(0, 0, 0) rotate(-7deg); }
+  50%      { transform: translate3d(0, -24px, 0) rotate(9deg); }
+}
+
+/* ---- Inner rolling / swaying motion ---- */
+.ny-live .ny-roll {
+  animation: ny-roll 3.4s linear infinite;
+}
+.ny-live .ny-sway {
+  animation: ny-sway var(--ny-sway, 3.8s) ease-in-out infinite;
+}
+@keyframes ny-roll {
+  to { transform: rotate(360deg); }
+}
+@keyframes ny-sway {
+  0%, 100% { transform: rotate(-13deg) translateY(0); }
+  50%      { transform: rotate(13deg) translateY(-13px); }
+}
+
+/* ---- One-shot entrance ---- */
+.ny-badge-in {
+  animation: ny-badge-in 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.3s both;
+}
+@keyframes ny-badge-in {
+  from { opacity: 0; transform: translateY(-10px) scale(0.9); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* ---- Festive chips carried through the scene ---- */
+.ny-chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  white-space: nowrap;
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: 0.04em;
+  padding: 0.34em 0.5em;
+  border-radius: 0.55em;
+}
+.ny-chip--year {
+  color: #2a1c05;
+  background: linear-gradient(160deg, #ffedb0, #f3c552 55%, #d99a26);
+  border: 1px solid rgba(255, 255, 255, 0.6);
+}
+@media (prefers-reduced-motion: reduce) {
+  .ny-badge-in {
+    animation: none !important;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

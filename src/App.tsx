@@ -23,6 +23,7 @@ import TextAnimation from '@/components/ui/scroll-text';
 import RotatingText from '@/components/RotatingText';
 import WhatsAppChat from './components/ui/WhatsAppChat';
 import MobileBottomNav from './components/layout/MobileBottomNav';
+import NewYearCelebration, { NewYearHeroBadge } from './components/NewYearCelebration';
 
 
 const CATEGORIES = ['All', 'Dresses', 'Tops', 'Skirts'];
@@ -557,6 +558,7 @@ function App() {
         <div className="absolute inset-0 bg-black/40 z-10" />
         {/* Content */}
         <div className="relative z-20 max-w-3xl mx-auto px-4 flex flex-col items-center justify-center h-full">
+          <NewYearHeroBadge />
           <div className="flex flex-wrap items-center justify-center gap-1.5 sm:gap-2 text-3xl sm:text-4xl md:text-5xl font-bold mb-3 sm:mb-4 leading-tight drop-shadow-lg dark:drop-shadow-[0_10px_20px_rgba(255,255,255,0.08)] text-white">
             <TextAnimation
               text="Discover Unique, Handmade"
@@ -1104,6 +1106,9 @@ function App() {
         </DialogContent>
       </Dialog>
       <WhatsAppChat product={selectedProduct} />
+
+      {/* Happy New Year 2027 — rolling festive artifacts and confetti (holiday window only) */}
+      <NewYearCelebration />
     </div>
   );
 }
